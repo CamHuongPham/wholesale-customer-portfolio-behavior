@@ -140,6 +140,6 @@ print(model_comparison_and_estimation, row.names = FALSE, right = FALSE)
 
 write.csv(
   model_comparison_and_estimation,
-  "results/frequency_diversity_regression.csv",
+  "results/table_8_frequency_diversity_regression.csv",
   row.names = FALSE
 )
