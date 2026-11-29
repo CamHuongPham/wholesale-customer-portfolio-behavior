@@ -2649,7 +2649,7 @@ category_keywords <- enframe(
   mutate(
     Keyword = str_squish(Keyword),
     Keyword_upper = str_to_upper(Keyword)
-  )
+  ) %>%
   distinct(Product_Category, Keyword_upper, .keep_all = TRUE)
 
 match_results <- map_dfr(seq_len(nrow(category_keywords)), function(i) {
