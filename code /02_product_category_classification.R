@@ -2791,7 +2791,7 @@ write.csv(
 
 write.csv(
   products_by_category,
-  "results/products_by_category.csv",
+  "results/table_4_products_by_category.csv",
   row.names = FALSE
 )
 
