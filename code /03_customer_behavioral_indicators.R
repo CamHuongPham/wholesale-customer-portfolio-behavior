@@ -79,6 +79,12 @@ behavioral_indicator_summary[, 3:9] <- round(
 cat("\nTable 5. Descriptive statistics of behavioral indicators\n")
 print(behavioral_indicator_summary, row.names = FALSE)
 
+write.csv(
+  behavioral_indicator_summary,
+  "results/table_5_behavioral_indicator_descriptive_statistics.csv",
+  row.names = FALSE
+)
+
 plot_distribution <- function(data, variable, x_label, tag,
                               bins = 15, binwidth = NULL,
                               boundary = NULL, breaks = NULL) {
