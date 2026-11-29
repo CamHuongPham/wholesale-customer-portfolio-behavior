@@ -1,5 +1,3 @@
-install.packages(c("readxl", "dplyr", "tibble", "here"))
-
 library(readxl)
 library(dplyr)
 library(tibble)
