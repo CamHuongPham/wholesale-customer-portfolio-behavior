@@ -235,3 +235,4 @@ if (any(cancellation_matching$Result == "Matching invoice found")) {
 } else {
   cat("No matching original and cancellation invoice pairs were found.\n")
 }
+
