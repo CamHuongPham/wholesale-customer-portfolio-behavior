@@ -237,7 +237,7 @@ if (any(cancellation_matching$Result == "Matching invoice found")) {
 
 write.csv(
   variable_table,
-  here("results", "variable_table.csv"),
+  here("results", "table_1_variable_description.csv"),
   row.names = FALSE
 )
 
@@ -249,7 +249,7 @@ write.csv(
 
 write.csv(
   descriptive_statistics,
-  here("results", "descriptive_statistics.csv"),
+  here("results", "table_2_descriptive_statistics.csv"),
   row.names = FALSE
 )
 
@@ -261,7 +261,7 @@ write.csv(
 
 write.csv(
   dataset_overview,
-  here("results", "dataset_overview.csv"),
+  here("results", "table_3_dataset_overview.csv"),
   row.names = FALSE
 )
 
