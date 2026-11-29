@@ -1,2 +1,172 @@
-# wholesale-customer-portfolio-behavior
-Code for analyzing wholesale customers’ product portfolio-building behavior and its relationship with long-tail revenue share.
+# Wholesale customers’ product portfolio-building patterns and subsequent long-tail revenue share
+
+## Overview
+
+This repository accompanies the paper:
+
+> **Wholesale customers’ product portfolio-building patterns and subsequent long-tail revenue share**
+
+The study first examines three complementary customer behavioral descriptors through descriptive statistics and relationship analyses:
+
+- **Purchase frequency**
+- **Product category diversity**
+- **Behavioral entropy**
+
+Based on these analyses, the study performs customer segmentation using three complementary behavioral aspects:
+
+- **Log-transformed purchase frequency**
+- **Purchase-frequency-adjusted product category diversity**
+- **Pielou’s evenness index**
+
+Using the **Online Retail II** dataset, the empirical analysis focuses on:
+
+- descriptive analysis of customer behavioral indicators
+- correlation analysis among behavioral indicators
+- customer segmentation using K-means clustering
+- analysis of long-tail revenue share differences across customer clusters using Kruskal–Wallis tests and Dunn’s post-hoc tests with Holm adjustment
+- analysis of the relationships between long-tail revenue share and the behavioral indicators using Spearman correlation analysis
+
+The four-cluster K-means solution is evaluated using:
+
+- within-cluster sum of squares
+- average silhouette width
+- Calinski–Harabasz index
+- Davies–Bouldin index
+- cluster stability assessment based on 500 bootstrap replications and mean Jaccard similarity
+
+Descriptive analysis and correlation analysis among behavioral indicators are first conducted using the overall customer dataset to examine the distributions of the behavioral variables and their relationships. Customer segments are then constructed using purchasing behavior in the first period (P1), while their subsequent long-tail revenue share is examined in the second period (P2). This temporal separation allows the study to investigate how customer product portfolio-building patterns relate to subsequent revenue contributions from long-tail product categories.
+
+## Supplementary sensitivity analyses
+
+To assess the robustness of the selected four-cluster K-means solution, three additional sensitivity analyses were conducted:
+
+1. **Frequency-restricted clustering:** Repeated the clustering analysis using samples restricted to customers with a minimum purchase frequency of 2 and 3, respectively, to examine sensitivity to the inclusion of customers with low purchase frequencies.
+2. **Scaling method:** Applied robust scaling as an alternative to Z-score standardization to assess the sensitivity of the clustering results to the scaling method.
+3. **Clustering algorithm:** Applied Partitioning Around Medoids (PAM) as an alternative to K-means to evaluate whether the identified cluster structure depended on the clustering algorithm.
+
+The corresponding R scripts are provided in:
+
+- `11_frequency_restricted_clustering_sensitivity_analysis.R`
+- `12_scaling_method_sensitivity_analysis.R`
+- `13_kmeans_pam_sensitivity_analysis.R`
+  
+## Research contribution
+
+This study makes two main contributions. First, it provides a behavioral perspective on wholesale customers’ product portfolio-building patterns by examining purchase frequency, purchase-frequency-adjusted product category diversity, and purchasing allocation evenness as three distinct but complementary dimensions. In particular, distinguishing product category diversity from purchasing allocation evenness allows the analysis to characterize differences in both the range of product categories selected and how purchasing activity is distributed across those categories. Second, the study provides empirical evidence on the relationship between these earlier purchasing patterns and subsequent long-tail revenue share. By separating the behavioral indicators in P1 from the revenue outcome in P2, the study examines how differences in customers’ product portfolio-building behavior are associated with the subsequent revenue contribution of less popular product categories. These findings extend the understanding of wholesale customer purchasing behavior beyond transaction frequency and economic value by considering product portfolio composition and its relationship with subsequent long-tail revenue contribution.
+
+## Repository Structure
+
+    wholesale-customer-portfolio-behavior/
+    ├── README.md
+    ├── data/
+    │   └── README.md
+    ├── code/
+    │   ├── README.md
+    │   ├── 01_data_preprocessing.R
+    │   ├── ...
+    │   ├── 13_kmeans_pam_sensitivity_analysis.R
+    │   └── run_all.R
+    ├── figures/
+    ├── results/
+    └── quarto/
+        ├── manuscript_source.qmd
+        └── manuscript.pdf
+
+- **`data/`** — Dataset and instructions for obtaining and preparing the data.
+- **`code/`** — R scripts used to reproduce the empirical analysis.
+- **`figures/`** — Figures generated by the analysis pipeline.
+- **`results/`** — Tables and numerical results generated by the analysis pipeline.
+- **`quarto/`** — Quarto source files used to generate the manuscript and related documents.
+
+## Data
+
+This study uses the **Online Retail II** dataset from the UCI Machine Learning Repository.
+
+The dataset is publicly available at:
+
+[UCI Machine Learning Repository — Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
+
+For instructions on downloading the dataset and placing the required file in the repository, see [`data/README.md`](data/README.md).
+
+## Requirements
+
+The analysis is implemented in **R** and requires the following packages:
+
+    install.packages(c(
+      "readxl", 
+      "dplyr", 
+      "tibble", 
+      "ggplot2", 
+      "tidyr", 
+      "svglite", 
+      "here"
+    ))
+
+The individual scripts load the required packages using `library()`.
+
+## Reproducibility
+
+### 1. Download the Repository
+
+Download this repository and extract it if necessary.
+
+### 2. Prepare the Dataset
+
+Follow the instructions in [`data/README.md`](data/README.md) to download the **Online Retail II** dataset and place the required Excel file in the `data/` directory.
+
+### 3. Open the Project in RStudio
+
+Open the repository as an R project.
+
+If the repository contains the `.Rproj` file, open the project directly in RStudio.
+
+Alternatively, in RStudio, select:
+
+**File → New Project → Existing Directory → Browse**
+
+and select the extracted `wholesale-customer-portfolio-behavior` directory.
+
+Opening the repository as an R project ensures that relative paths handled by `here()` resolve correctly.
+
+### 4. Run the Analysis
+
+To reproduce the complete empirical analysis, run:
+
+    source("code/run_all.R")
+
+The scripts are executed sequentially according to the workflow described in [`code/README.md`](code/README.md).
+
+Individual scripts can also be executed separately when inspecting specific analytical steps.
+
+## Outputs
+
+Running the analysis pipeline generates the following outputs:
+
+- **Figures** are saved to `figures/`.
+- **Tables and numerical results** are saved to `results/`.
+
+These outputs are generated automatically by the corresponding R scripts.
+
+
+## Manuscript
+
+The manuscript is available in the `quarto/` directory.
+
+- **Source (Quarto):** `quarto/manuscript_source.qmd`
+- **PDF version:** `quarto/manuscript.pdf`
+
+The Quarto source contains the manuscript text, tables, and figures associated with the empirical analysis.
+
+To render the Quarto source, run the following command from the repository root:
+
+```bash
+quarto render quarto/manuscript_source.qmd
+```
+
+This command generates `manuscript_source.pdf` in the `quarto/` directory. The generated PDF is equivalent in content to the provided `manuscript.pdf`.
+
+## Manuscript Status
+
+This repository accompanies a research manuscript currently under review. The manuscript and analysis materials are provided for research transparency and reproducibility.
+
+Publication details and a DOI will be added when available.
