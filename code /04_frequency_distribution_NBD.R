@@ -196,7 +196,7 @@ print(goodness_of_fit_summary, row.names = FALSE)
 
 write.csv(
   goodness_of_fit_summary,
-  "results/goodness_of_fit_summary.csv",
+  "results/table_6_goodness_of_fit_summary.csv",
   row.names = FALSE
 )
 
