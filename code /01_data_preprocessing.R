@@ -1,3 +1,5 @@
+install.packages(c("readxl", "dplyr", "tibble", "here"))
+
 library(readxl)
 library(dplyr)
 library(tibble)
@@ -15,7 +17,6 @@ retail <- bind_rows(
 )
 
 dim(retail)
-
 View(retail)
 
 data_clean <- retail %>%
@@ -236,3 +237,38 @@ if (any(cancellation_matching$Result == "Matching invoice found")) {
   cat("No matching original and cancellation invoice pairs were found.\n")
 }
 
+write.csv(
+  variable_table,
+  here("results", "variable_table.csv"),
+  row.names = FALSE
+)
+
+write.csv(
+  non_merch_summary,
+  here("results", "non_merch_summary.csv"),
+  row.names = FALSE
+)
+
+write.csv(
+  descriptive_statistics,
+  here("results", "descriptive_statistics.csv"),
+  row.names = FALSE
+)
+
+write.csv(
+  data_cleaning_summary,
+  here("results", "data_cleaning_summary.csv"),
+  row.names = FALSE
+)
+
+write.csv(
+  dataset_overview,
+  here("results", "dataset_overview.csv"),
+  row.names = FALSE
+)
+
+write.csv(
+  cancellation_matching,
+  here("results", "cancellation_matching.csv"),
+  row.names = FALSE
+)
