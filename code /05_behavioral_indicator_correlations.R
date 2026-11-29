@@ -46,7 +46,7 @@ print(behavioral_indicator_correlations, n = Inf)
 
 write.csv(
   behavioral_indicator_correlations,
-  "results/behavioral_indicator_correlations.csv",
+  "results/table_7_behavioral_indicator_correlations.csv",
   row.names = FALSE
 )
 
