@@ -163,7 +163,7 @@ pielou_evenness_summary <- data.frame(
   stringsAsFactors = FALSE
 )
 
-supplementary_analysis_summary <- bind_rows(
+diversity_entropy_analysis <- bind_rows(
   data.frame(
     Statistic = "Within-diversity entropy variation",
     Result = "",
@@ -193,7 +193,7 @@ print(
 )
 
 write.csv(
-  supplementary_analysis_summary,
+  diversity_entropy_analysis,
   "results/table_9_diversity_entropy_analysis.csv",
   row.names = FALSE
 )
