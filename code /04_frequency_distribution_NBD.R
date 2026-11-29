@@ -62,7 +62,7 @@ fits <- lapply(starting_sizes, function(s) {
 })
 
 valid_fits <- which(vapply(fits, function(z) {
-  zconvergence==0&&is.finite(zvalue)
+  z$convergence == 0 && is.finite(z$value)
 }, logical(1)))
 
 if (length(valid_fits) == 0) {
@@ -199,4 +199,3 @@ write.csv(
   "results/table_6_goodness_of_fit_summary.csv",
   row.names = FALSE
 )
-
