@@ -187,7 +187,7 @@ diversity_entropy_analysis <- bind_rows(
 cat("\nTable 9. Summary of supplementary analyses of product category diversity, behavioral entropy, and Pielou’s evenness index\n\n")
 
 print(
-  supplementary_analysis_summary,
+  diversity_entropy_analysis,
   row.names = FALSE,
   right = FALSE
 )
